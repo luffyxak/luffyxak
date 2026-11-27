@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="64" viewBox="0 0 290 64" fill="none" role="img" aria-label="LINKEDIN"><title>LINKEDIN</title><defs><style>
+.tb{transform-box:fill-box}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.blink{animation:blink 1.1s steps(1) infinite}
+@keyframes sweep{0%{transform:translateX(-400px)}60%,100%{transform:translateX(1700px)}}
+@keyframes scan{from{transform:translateY(-120px)}to{transform:translateY(560px)}}
+</style></defs><rect x="1.5" y="1.5" width="287" height="61" rx="8" fill="#0A0A0B" stroke="#34343A" stroke-width="2"/><rect x="1.5" y="18" width="5" height="28" fill="#FF2A2A"/><path d="M79 39V27.1H81.3V36.9H86.7V39ZM91.8 39V36.9H94.6V29.2H91.8V27.1H99.7V29.2H96.9V36.9H99.7V39ZM104.5 39V27.1H108.9L110.3 37.9H110.6V27.1H112.8V39H108.4L107 28.2H106.7V39ZM117.7 39V27.1H119.9V32H120.4L123.5 27.1H126.1V27.2L122.4 32.9V33.2L126.3 38.9V39H123.6L120.4 34.1H119.9V39ZM130.6 39V27.1H138.2V29.2H132.9V32H138V34.1H132.9V36.9H138.4V39ZM142.9 39V36.8H144.1V29.2H142.9V27.1H147.3Q149.4 27.1 150.5 28.1Q151.6 29.2 151.6 31.3V34.8Q151.6 36.9 150.5 38Q149.4 39 147.3 39ZM146.3 36.9H147.3Q148.4 36.9 148.9 36.3Q149.4 35.8 149.4 34.6V31.3Q149.4 30.3 148.9 29.8Q148.4 29.2 147.3 29.2H146.3ZM156.3 39V36.9H159.1V29.2H156.3V27.1H164.2V29.2H161.4V36.9H164.2V39ZM169 39V27.1H173.4L174.8 37.9H175.1V27.1H177.3V39H172.9L171.5 28.2H171.2V39Z" fill="#F4F1EA" /><path d="M246 39L260 25M249.5 25H260V35.5" stroke="#F4F1EA" stroke-width="2.6" stroke-linecap="square"/></svg>

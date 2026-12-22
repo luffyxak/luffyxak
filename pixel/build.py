@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.10,<3.14"
 # dependencies = ["numpy==2.2.6"]
 # ///
 """Paint the profile and cut it into the tiles the README uses.

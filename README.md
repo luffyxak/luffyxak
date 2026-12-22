@@ -1,42 +1,28 @@
-<a href="https://akshaymenpara.in"><img src="assets/hero.svg" width="100%" alt="LUFFYXAK. Akshay Menpara: GTM engineer building outbound engines, AI agents and pure-code motion graphics. Ahmedabad, India. Open to remote roles."></a>
+<p><a href="https://akshaymenpara.in"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sky-night.svg"><img src="assets/sky-day.svg" width="100%" align="top" alt="Akshay Menpara, GTM engineer in Ahmedabad, India. I build AI agents, video tools and outbound engines. Open to remote roles. Pixel art: a boy flies a red kite from a rooftop above the old city."></picture></a><a href="https://akshaymenpara.in"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/street-website-night.svg"><img src="assets/street-website-day.svg" width="25%" align="top" alt="Website"></picture></a><a href="https://www.linkedin.com/in/akshay-menpara"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/street-linkedin-night.svg"><img src="assets/street-linkedin-day.svg" width="25%" align="top" alt="LinkedIn"></picture></a><a href="https://cal.com/akshay-menpara-hqxb9e/meeting-akshay"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/street-call-night.svg"><img src="assets/street-call-day.svg" width="25%" align="top" alt="Book a call"></picture></a><a href="https://akshaymenpara.in/resume/akshay-menpara-resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/street-resume-night.svg"><img src="assets/street-resume-day.svg" width="25%" align="top" alt="Resume, PDF"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/floor-1-night.svg"><img src="assets/floor-1-day.svg" width="100%" align="top" alt="Down the stepwell. Every floor is something I built. Floor 1 is locked: still building."></picture><a href="https://github.com/tox-dev/tox/pull/4614"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/merged-tox-night.svg"><img src="assets/merged-tox-day.svg" width="50%" align="top" alt="Floor 2, my merged pull requests. tox 4614: a missing extra now gets an error that names the table and the file to fix."></picture></a><a href="https://github.com/psf/black/pull/5859"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/merged-black-night.svg"><img src="assets/merged-black-day.svg" width="50%" align="top" alt="Black 5859: long nested code now formats in about 11% less time. The output is the same."></picture></a><a href="https://github.com/luffyxak/daddy-claude"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/daddy-claude-night.svg"><img src="assets/daddy-claude-day.svg" width="100%" align="top" alt="Floor 3, Daddy Claude: one Claude Code plugin for the whole coding job. Plan, test, debug, secure and ship. 37 skills, 5 agents, MIT."></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/floor-4-night.svg"><img src="assets/floor-4-day.svg" width="100%" align="top" alt="Floor 4 is locked: still building."></picture><a href="https://github.com/luffyxak/freefall-rs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/freefall-rs-night.svg"><img src="assets/freefall-rs-day.svg" width="50%" align="top" alt="Floor 5, freefall-rs: a Rust port of the brain in Freefall, Walid Boulanouar's voice and screen agent."></picture></a><a href="https://github.com/luffyxak/Desklink"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/desklink-night.svg"><img src="assets/desklink-day.svg" width="50%" align="top" alt="DeskLink: see and control your Mac from your iPhone. The Mac locks when you walk away."></picture></a><a href="https://github.com/luffyxak/zix"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/zix-night.svg"><img src="assets/zix-day.svg" width="50%" align="top" alt="Floor 6, Zix: packs a whole folder into one HTML file you can send. A password is optional."></picture></a><a href="https://github.com/luffyxak/anixation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/anixation-night.svg"><img src="assets/anixation-day.svg" width="50%" align="top" alt="Anixation: a 17-second anime trailer drawn entirely in code and cut to the beat."></picture></a><a href="https://dokidoki-kappa.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dokidoki-night.svg"><img src="assets/dokidoki-day.svg" width="100%" align="top" alt="Floor 7, Dokidoki: snow globes, fortunes and other little Christmas things to send by link."></picture></a><a href="https://github.com/luffyxak?tab=overview"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lamps-night.svg"><img src="assets/lamps-day.svg" width="100%" align="top" alt="Floor 8: a wall of oil lamps, one for each day of the last 12 weeks. More contributions make a bigger flame."></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shelf-night.svg"><img src="assets/shelf-day.svg" width="100%" align="top" alt="Floor 9, what I work with: Claude Code, MCP, Rust, Python, Swift, JavaScript, FFmpeg, n8n, Clay and Instantly."></picture><a href="https://github.com/luffyxak/luffyxak/issues/new?title=kite%3A+red&body=Press+Create+and+your+red+kite+goes+up+in+a+minute+or+two."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/kite-red-night.svg"><img src="assets/kite-red-day.svg" width="25%" align="top" alt="Fly a red kite"></picture></a><a href="https://github.com/luffyxak/luffyxak/issues/new?title=kite%3A+blue&body=Press+Create+and+your+blue+kite+goes+up+in+a+minute+or+two."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/kite-blue-night.svg"><img src="assets/kite-blue-day.svg" width="25%" align="top" alt="Fly a blue kite"></picture></a><a href="https://github.com/luffyxak/luffyxak/issues/new?title=kite%3A+gold&body=Press+Create+and+your+gold+kite+goes+up+in+a+minute+or+two."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/kite-gold-night.svg"><img src="assets/kite-gold-day.svg" width="25%" align="top" alt="Fly a gold kite"></picture></a><a href="https://github.com/luffyxak/luffyxak/issues/new?title=kite%3A+green&body=Press+Create+and+your+green+kite+goes+up+in+a+minute+or+two."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/kite-green-night.svg"><img src="assets/kite-green-day.svg" width="25%" align="top" alt="Fly a green kite"></picture></a><a href="https://www.linkedin.com/in/akshay-menpara"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/water-night.svg"><img src="assets/water-day.svg" width="100%" align="top" alt="The water at the bottom of the well shows the sky, with the kites that visitors flew. Say hello before you go."></picture></a></p>
 
-<p align="center">
-  <a href="https://akshaymenpara.in"><img src="assets/btn-website.svg" width="23%" alt="Website"></a>
-  <a href="https://www.linkedin.com/in/akshay-menpara"><img src="assets/btn-linkedin.svg" width="23%" alt="LinkedIn"></a>
-  <a href="https://cal.com/akshay-menpara-hqxb9e/meeting-akshay"><img src="assets/btn-call.svg" width="23%" alt="Book a call"></a>
-  <a href="https://akshaymenpara.in/resume/akshay-menpara-resume.pdf"><img src="assets/btn-resume.svg" width="23%" alt="Resume (PDF)"></a>
-</p>
+<details>
+<summary><b>The same tour in plain text</b></summary>
 
-<p align="center">
-  <b>I build outbound engines and AI agents for startups.</b><br>
-  After hours I draw anime trailers in pure code and ship small, sharp dev tools.
-</p>
+I'm Akshay Menpara, a GTM engineer in Ahmedabad, India. I build AI agents, video tools and outbound engines, and I'm open to remote roles.
+[Website](https://akshaymenpara.in) · [LinkedIn](https://www.linkedin.com/in/akshay-menpara) · [Book a call](https://cal.com/akshay-menpara-hqxb9e/meeting-akshay) · [Resume](https://akshaymenpara.in/resume/akshay-menpara-resume.pdf)
 
-<br>
+**Built**
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/section-file-light.svg"><img src="assets/section-file.svg" width="100%" alt="01 Character file"></picture>
-<img src="assets/character-file.svg" width="100%" alt="Character file: Akshay Menpara (AK). Class: GTM engineer. Specialty: outbound and AI agents. Base: Ahmedabad, India. Status: open to remote roles. Side quest: code-only motion graphics. Special moves: Claude Code, n8n, Clay, Instantly, AI agents, lead enrichment, cold outbound, Python, JavaScript, GLSL, Canvas2D, FFmpeg, Playwright, HyperFrames.">
+- [**Daddy Claude**](https://github.com/luffyxak/daddy-claude): one Claude Code plugin for the whole coding job, with 37 skills and 5 agents.
+- [**freefall-rs**](https://github.com/luffyxak/freefall-rs): a Rust port of the brain in [Freefall](https://github.com/walidboulanouar/freefall), Walid Boulanouar's voice and screen agent.
+- [**DeskLink**](https://github.com/luffyxak/Desklink): see and control your Mac from your iPhone.
+- [**Zix**](https://github.com/luffyxak/zix): packs a folder into one HTML file, with an optional password.
+- [**Anixation**](https://github.com/luffyxak/anixation): a 17-second anime trailer drawn entirely in code.
+- [**Dokidoki**](https://dokidoki-kappa.vercel.app): little Christmas things to make and send by link.
+- Floors 1 and 4 are locked. I'm still building what's behind them.
 
-<br><br>
+**Merged pull requests**
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/section-episodes-light.svg"><img src="assets/section-episodes.svg" width="100%" alt="02 Selected episodes"></picture>
-<p>
-  <a href="https://github.com/luffyxak/zix"><img src="assets/ep-01-zix.svg" width="49%" alt="EP.01 ZIX: any folder becomes one self-contained, shareable HTML file with optional AES-GCM password lock."></a>
-  <a href="https://github.com/luffyxak/super-ads"><img src="assets/ep-02-super-ads-studio.svg" width="49%" alt="EP.02 Super Ads Studio: local-first ad production from brief to storyboard to 9:16, 1:1 and 16:9 MP4s."></a>
-  <a href="https://github.com/luffyxak/anixation"><img src="assets/ep-03-anixation.svg" width="49%" alt="EP.03 Anixation: a 17-second, beat-locked anime trailer drawn entirely in code."></a>
-  <a href="https://github.com/luffyxak/Cinematic---Deck"><img src="assets/ep-04-edit-genius.svg" width="49%" alt="EP.04 Edit-Genius: a Claude Code plugin that learns a creator's editing style and cuts the video."></a>
-</p>
+- [psf/black #5859](https://github.com/psf/black/pull/5859): about 11% less time on long, deeply nested code, with the same output.
+- [tox-dev/tox #4614](https://github.com/tox-dev/tox/pull/4614): a clearer error when a dependency group asks for an extra that is missing.
 
-<br>
+**About this page**
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/section-power-light.svg"><img src="assets/section-power.svg" width="100%" alt="03 Power level"></picture>
-<img src="assets/generated/stats.svg" width="100%" alt="Live GitHub stats: contributions, active days, streak, stars and languages.">
+The picture is one painting, 320 pixels wide, drawn by the code in [`pixel/`](pixel) and cut into tiles you can tap. Ahmedabad flies kites from its rooftops every January, and Gujarat's stepwells go down floor by floor to the water. Switch GitHub between light and dark and the sun goes down.
 
-<br><br>
-
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/section-log-light.svg"><img src="assets/section-log.svg" width="100%" alt="04 Battle log"></picture>
-<img src="assets/generated/grid.svg" width="100%" alt="Contribution calendar for the last 365 days.">
-
-<br><br>
-
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg"><img src="assets/footer.svg" width="100%" alt="To be continued."></picture>
+</details>

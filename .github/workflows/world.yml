@@ -1,0 +1,50 @@
+name: world
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily, 08:47 IST: relight the lamps
+  issues:
+    types: [opened] # a visitor flies a kite
+  push:
+    branches: [main]
+    paths: ["pixel/**", "data/**", ".github/workflows/world.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: world
+  cancel-in-progress: false
+
+jobs:
+  paint:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'kite:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@v6
+      - name: Hang new kites
+        run: |
+          gh issue list --state open --limit 50 --json number,title,author > "$RUNNER_TEMP/issues.json"
+          uv run pixel/kite.py < "$RUNNER_TEMP/issues.json" > "$RUNNER_TEMP/hung.txt"
+          cat "$RUNNER_TEMP/hung.txt"
+      - name: Paint
+        run: uv run pixel/build.py ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && 'all' || 'live' }}
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets data
+          git diff --cached --quiet || { git commit -m "chore: relight the lamps"; git pull --rebase; git push; }
+      - name: Tell the kite flyers
+        run: |
+          while read -r number colour; do
+            gh issue close "$number" --comment "Your $colour kite is up. Scroll down to the water at https://github.com/${{ github.repository_owner }} to see it (GitHub can take a few minutes to refresh the picture)."
+          done < "$RUNNER_TEMP/hung.txt"

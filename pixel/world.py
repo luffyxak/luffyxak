@@ -6,10 +6,10 @@ from well import Y, draw_well
 W, H = 320, Y["end"]
 
 
-def paint(f, theme, data, flown):
+def paint(f, theme, cfg, data, flown):
     day = theme == "day"
     c = Canvas(W, H)
     draw_top(c, f, day)
     draw_street(c, f, day)
-    draw_well(c, f, day, data, flown)
+    draw_well(c, f, day, cfg, data, flown)
     return c.render(theme)

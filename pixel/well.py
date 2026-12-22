@@ -4,10 +4,11 @@ import math
 import numpy as np
 
 import font
-from top import AK_KEY, gradient, kite
+from engine import BAYER, rgb
+from top import AK, AK_KEY, DAY_SKY, NIGHT_SKY, gradient, kite, lantern
 
 # top edge of every band, in world pixels
-Y = dict(head=216, floor1=250, merged=402, daddy=496, floor4=612, tools1=734, tools2=830, doki=926, lamps=1002,
+Y = dict(head=216, auteur=250, merged=402, daddy=496, genius=612, tools1=734, tools2=830, doki=926, lamps=1002,
          shelf=1088, kites=1170, pool=1228, end=1356)
 
 
@@ -219,9 +220,143 @@ def frame_floor(c, y, h, tag=None, note=None, mid=False, seed=0):
 FR = [0]
 
 
-# ================================================================ floors 1 and 4: shut for now
+# ================================================================ floor 1: Auteur
+def picture(c, x, y, w, h, scene, day_scene=True):
+    """The program monitor: a dawn, a sea, a city."""
+    if scene == 0:
+        g = gradient(w, h, ["#4a2d5c", "#a3566a", "#e8925c", "#ffd27a"], 9)
+        c.paint_rgb(x, y, g, g)
+        c.disc(x + w * 5 // 8, y + h // 2, 4, "fire1")
+        for k, (m, amp, b) in enumerate((("merge2", 5, .56), ("plum", 6, .7), ("ink", 5, .84))):
+            for i in range(w):
+                t = math.sin(i * .19 + k * 2) * amp * .5 + math.sin(i * .43 + k) * amp * .4
+                yy = int(h * b + t)
+                c.rect(x + i, y + yy, 1, h - yy, "ink" if k == 2 else "plum", .2 if k == 2 else .12 + .14 * (1 - k), lit=0)
+    elif scene == 1:
+        g = gradient(w, h, ["#77c4e8", "#c4ecf2", "#2f94b8", "#125a8a"], 9)
+        c.paint_rgb(x, y, g, g)
+        for j in range(h // 2, h, 4):
+            for i in range((j * 7) % 11, w - 5, 11):
+                c.rect(x + i, y + j, 4, 1, "star")
+        c.poly([(x + w // 2, y + 8), (x + w // 2 + 9, y + h // 2 + 2), (x + w // 2, y + h // 2 + 2)], "white", .9, lit=0)
+        c.rect(x + w // 2 - 6, y + h // 2 + 3, 18, 3, "fire3")
+    else:
+        g = gradient(w, h, ["#0d1038", "#2a2462", "#6d3a78"], 8)
+        c.paint_rgb(x, y, g, g)
+        for i, hh in enumerate((18, 26, 14, 32, 22, 28, 16, 24)):
+            bw = w // 8
+            c.rect(x + i * bw, y + h - hh, bw - 1, hh, "scr0")
+            for a in range(2, hh - 2, 4):
+                for b in range(2, bw - 3, 3):
+                    if (a * 7 + b * 5 + i) % 4:
+                        c.px(x + i * bw + b, y + h - hh + a, "gold!")
+
+
+def auteur(c, f, day, p):
+    y = Y["auteur"]
+    frame_floor(c, y, 152, "FLOOR 1", None, seed=1)
+    # the big screen
+    sx, sy, sw, sh = 22, y + 21, 168, 104
+    c.rect(sx - 4, sy - 4, sw + 8, sh + 8, "metal", .3)
+    c.rect(sx - 4, sy - 4, sw + 8, 1, "metal", .75)
+    c.rect(sx - 4, sy + sh + 3, sw + 8, 1, "metal", .1)
+    c.rect(sx - 1, sy - 1, sw + 2, sh + 2, "ink!")
+    c.rect(sx, sy, sw, sh, "scr0")
+    c.rect(sx, sy, sw, 9, "scr2")
+    for i, m in enumerate(("pink!", "gold!", "scrgreen")):
+        c.rect(sx + 4 + i * 5, sy + 3, 3, 3, m)
+    c.text(sx + sw // 2, sy + 1, "auteur tui", "star", "c")
+    # program monitor
+    c.rect(sx + 3, sy + 12, 108, 54, "scr2")
+    phase = f % 8
+    scene = 0 if phase < 3 else 1 if phase < 6 else 2
+    picture(c, sx + 4, sy + 13, 106, 52, scene)
+    word = ("dawn", "ocean", "city")[scene]
+    ww = font.text_width(word)
+    c.rect(sx + 57 - ww // 2 - 4, sy + 52, ww + 8, 11, "scr0")
+    c.text(sx + 57, sy + 54, word, "star", "c")
+    # inspector: what Claude has done so far
+    c.rect(sx + 114, sy + 12, 51, 54, "scr2")
+    c.rect(sx + 115, sy + 13, 49, 52, "scr1")
+    for i, s in enumerate(("cut", "grade", "title", "captions", "music")):
+        on = phase >= i
+        c.rect(sx + 118, sy + 17 + i * 10, 3, 3, "scrpurple" if on else "scr2")
+        c.text(sx + 124, sy + 15 + i * 10, s, "star" if on else "scr2")
+    # timeline
+    ty = sy + 70
+    c.rect(sx + 3, ty, 162, 27, "scr1")
+    for i in range(0, 148, 6):
+        c.rect(sx + 15 + i, ty + 1, 1, 3 if i % 24 == 0 else 1, "scr3" if i % 24 == 0 else "scr2")
+    c.text(sx + 5, ty + 6, "V", "scr3")
+    c.text(sx + 5, ty + 17, "A", "scr3")
+    for a, b, m in ((14, 53, "scrblue"), (68, 53, "scrblue2"), (122, 38, "scrblue")):
+        c.rect(sx + a, ty + 6, b, 8, m)
+        c.rect(sx + a, ty + 6, b, 1, "star" if m == "scrblue2" else "scrblue2")
+    c.rect(sx + 14, ty + 16, 146, 8, "scrgreen")
+    rng = np.random.default_rng(5)
+    for i in range(sx + 15, sx + 159, 2):
+        hgt = int(rng.integers(1, 6))
+        c.rect(i, ty + 20 - hgt // 2, 1, hgt, "scr0")
+    hx = sx + 18 + phase * 18
+    c.rect(hx, ty, 1, 26, "pink!")
+    c.rect(hx - 2, ty, 5, 2, "pink!")
+    # command line
+    c.text(sx + 5, sy + 96, ">", "gold!")
+    c.text(sx + 12, sy + 96, "make a reel"[: min(phase * 2, 11)], "star")
+    c.light(sx + sw // 2, sy + 50, 120, .3, .12)
+    c.light(sx + sw // 2, sy + sh + 14, 60, .22, .1)
+    # desk and AK from behind
+    dy = y + 134
+    c.rect(18, dy, 176, 3, "wood", .7)
+    c.rect(18, dy + 3, 176, 5, "wood", .45)
+    c.rect(18, dy + 8, 176, 10, "wood", .22)
+    for i in range(24, 190, 14):
+        c.rect(i, dy + 4, 10, 1, "wood", .3)
+    back = ["....lllll....", "..lBBBBBBBl..", ".lBBBBBBBBBl.", ".BBBBBBBBBBB.", ".bbbbbbbbbbb.", ".HHHHHHHHHHH.",
+            ".HhHHhHHhHHH.", ".hHHHHHHHHHh.", "..hHHhHHhHh..", "....ssss.....", "..wWWWWWWWw..", ".wWWWWWWWWWw.",
+            "wWWWWWDWWWWWw", "wWWWWWDWWWWWw", "WWwWWWWWWWwWW", "WWwWWWWWWWwWW", "WWwWWWWWWWwWW", "WWwwwwwwwwwWW"]
+    o = np.pad(np.array([[ch != "." for ch in r] for r in back]), 1)
+    ax = 100
+    c.mask(o | np.roll(o, 1, 1) | np.roll(o, -1, 1) | np.roll(o, -1, 0), ax - 1, dy - 13, "ink!")
+    c.sprite(ax, dy - 12, back, AK_KEY)
+    c.rect(ax - 3, dy + 4, 19, 14, "red", .45)                     # chair
+    c.rect(ax - 3, dy + 4, 19, 1, "red", .8)
+    c.rect(ax - 3, dy + 15, 19, 1, "red", .3)
+    for mx, m in ((36, "red"), (166, "teal!")):                     # mug, film can
+        if m == "red":
+            c.rect(mx, dy - 6, 7, 6, "red", .6)
+            c.rect(mx + 7, dy - 5, 2, 3, "red", .45)
+            st = [0, 1, 1, 0][f // 2 % 4]
+            c.px(mx + 2 + st, dy - 8, "cream2")
+            c.px(mx + 3 - st, dy - 10, "cream2")
+        else:
+            c.rect(mx - 4, dy - 4, 16, 4, "metal", .55)
+            c.rect(mx - 4, dy - 4, 16, 1, "metal", .8)
+            c.rect(mx - 2, dy - 7, 12, 3, "metal", .45)
+    # words
+    x = 200
+    plate(c, x, y + 20, 102, 124)
+    title(c, x + 7, y + 27, "AUTEUR", 12, 16, 3, 3)
+    yy = para(c, x + 7, y + 50, 92, "A video editor that runs in the terminal. Tell Claude what you want and it cuts, grades and captions.")
+    n = chip(c, x + 7, y + 114, "Rust")
+    chip(c, n, y + 114, "102 tools")
+    status(c, x + 7, y + 128, p, f)
+
+
+def status(c, x, y, p, f):
+    """Private work gets a plain label, open work gets a button."""
+    if p.get("url"):
+        button(c, x, y, p.get("button", "OPEN"), f)
+    else:
+        c.rect(x, y + 3, 5, 5, "amber!")
+        c.rect(x + 1, y + 1, 3, 2, "amber!")
+        c.px(x + 2, y + 2, "ink!")
+        c.px(x + 2, y + 5, "ink!")
+        c.text(x + 9, y + 1, "Private for now", "gold!")
+
+
 def locked(c, y, h, tag):
-    """Unreleased work: a shut door and no details."""
+    """The other way to show unreleased work: a shut door and no details."""
     frame_floor(c, y, h, tag, None, seed=9)
     m = y + 14
     c.rect(110, m + 10, 100, h - 24, "wood", .35)
@@ -331,7 +466,7 @@ def robot(c, x, y, mat, f, k, tool=0):
     c.rect(x + 6, y + 12, 2, 2, "metal", .3)
 
 
-def daddy(c, f, day):
+def daddy(c, f, day, p):
     y = Y["daddy"]
     frame_floor(c, y, 116, "FLOOR 3", None, seed=3)
     x = 172
@@ -374,6 +509,81 @@ def daddy(c, f, day):
     a = chip(c, a, y + 77, "5 agents")
     chip(c, a, y + 77, "MIT")
     button(c, 25, y + 92, "OPEN ON GITHUB", f)
+
+
+# ================================================================ floor 4: Edit Genius
+def genius(c, f, day, p):
+    y = Y["genius"]
+    frame_floor(c, y, 122, "FLOOR 4", None, seed=4)
+    gx, gy, w, h, gap = 20, y + 21, 31, 21, 4
+    hot = (f // 1) % 8
+    for n in range(11):                                               # eleven screens, one per style
+        col, row = n % 4, n // 4
+        x = gx + col * (w + gap) + (18 if row == 2 else 0)
+        yy = gy + row * (h + gap)
+        c.rect(x - 1, yy - 1, w + 2, h + 2, "metal", .5 if n != hot else .85)
+        c.rect(x, yy, w, h, "ink!")
+        mini(c, x, yy, w, h, n, f)
+    c.light(gx + 70, gy + 36, 100, .34, .1)
+    by = y + 104
+    c.rect(18, by, 142, 3, "wood", .7)
+    c.rect(18, by + 3, 142, 15, "wood", .3)
+    c.rect(18, by + 3, 142, 1, "wood", .5)
+    for i, m in enumerate(("red", "gold", "teal", "blue", "plum", "red", "green")):  # film cans
+        mm = "water" if m == "teal" else m
+        c.rect(24 + i * 19, by + 7, 15, 3, mm, .55)
+        c.rect(24 + i * 19, by + 7, 15, 1, mm, .8)
+        c.rect(24 + i * 19, by + 11, 15, 3, "metal", .5)
+    x = 168
+    plate(c, x, y + 20, 136, 96)
+    title(c, x + 7, y + 27, "EDIT GENIUS", 8, 11, 2, 2)
+    para(c, x + 7, y + 44, 124, "My Claude Code plugin that edits video. Hand it footage or a topic and it plans, cuts, animates and adds sound.")
+    a = chip(c, x + 7, y + 87, "11 styles")
+    chip(c, a, y + 87, "9 skills")
+    status(c, x + 7, y + 101, p, f)
+
+
+def mini(c, x, y, w, h, n, f):
+    """A thumbnail for each of the plugin's eleven styles."""
+    R = lambda a, b, ww, hh, m, s=.6: c.rect(x + a, y + b, ww, hh, m, s, lit=-1)
+    if n == 0:                                                        # kinetic review: word cards
+        R(0, 0, w, h, "cream"); R(5, 6, 13, 3, "ink!"); R(5, 11, 20, 3, "red", .6)
+    elif n == 1:                                                      # meme screen tour
+        R(0, 0, w, h, "gold", .6); c.disc(x + 15, y + 9, 6, "gold", .85, lit=-1)
+        R(12, 7, 2, 2, "ink!"); R(17, 7, 2, 2, "ink!"); R(12, 12, 7, 1, "ink!"); R(6, 17, 19, 2, "star")
+    elif n == 2:                                                      # motion tutorial: word by word
+        R(0, 0, w, h, "blue", .35); R(5, 4, 21, 10, "scr1"); R(5, 4, 21, 2, "scr3")
+        for i in range(4):
+            R(5 + i * 6, 16, 4, 2, "gold!" if i == f // 2 % 4 else "star")
+    elif n == 3:                                                      # news collage
+        R(0, 0, w, h, "cream2"); R(3, 2, 14, 2, "ink!"); R(3, 6, 10, 1, "scr3"); R(3, 9, 9, 1, "scr3")
+        R(19, 4, 8, 8, "metal", .55); R(17, 12, 12, 9, "metal", .3); R(3, 15, 13, 4, "gold!")
+    elif n == 4:                                                      # tactile short: vertical
+        R(0, 0, w, h, "scr0"); R(10, 0, 11, h, "red", .7); R(12, 5, 7, 3, "star"); R(12, 10, 5, 3, "star")
+    elif n == 5:                                                      # animated action: ink flash
+        inv = f % 8 == 4
+        R(0, 0, w, h, "ink!" if inv else "star")
+        for a in range(8):
+            t = a / 8 * 6.28 + .3
+            c.line(x + 15 + math.cos(t) * 6, y + 10 + math.sin(t) * 5, x + 15 + math.cos(t) * 14, y + 10 + math.sin(t) * 9, "star" if inv else "ink!")
+        c.disc(x + 15, y + 10, 3, "red", .6, lit=-1)
+    elif n == 6:                                                      # epic history: a map
+        R(0, 0, w, h, "gold", .75); c.poly([(x + 3, y + 5), (x + 13, y + 2), (x + 22, y + 8), (x + 17, y + 17), (x + 6, y + 16)], "leaf", .6, lit=-1)
+        c.curve((x + 5, y + 14), (x + 14, y + 2), (x + 26, y + 12), "red", .5, -1, 3); R(25, 11, 3, 3, "red", .5)
+    elif n == 7:                                                      # pixel documentary: aurora
+        R(0, 0, w, h, "blue", .1)
+        for i in range(w):
+            t = int(6 + 2.5 * math.sin(i * .4 + f * .785))
+            R(i, t - 3, 1, 3, "green", .75); R(i, t, 1, 3, "green", .45)
+        R(0, 16, w, 5, "ink!"); R(12, 12, 7, 5, "ink!"); R(14, 14, 2, 2, "gold!")
+    elif n == 8:                                                      # cartoon explainer
+        R(0, 0, w, h, "sky2", .75); R(0, 16, w, 5, "leaf", .6); c.disc(x + 9, y + 11, 4, "gold", .8, lit=-1); R(8, 10, 1, 2, "ink!"); R(11, 10, 1, 2, "ink!")
+        R(16, 3, 12, 6, "star"); R(16, 9, 2, 2, "star"); R(18, 5, 8, 1, "scr3")
+    elif n == 9:                                                      # documentary: cable map
+        R(0, 0, w, h, "water", .35); c.poly([(x, y + 3), (x + 8, y + 5), (x + 6, y + 16), (x, y + 18)], "wood", .7, lit=-1)
+        c.poly([(x + 24, y + 2), (x + 31, y + 4), (x + 31, y + 18), (x + 26, y + 14)], "wood", .7, lit=-1); c.curve((x + 7, y + 10), (x + 15, y + 15), (x + 26, y + 9), "gold!")
+    else:                                                             # ultimate: bold hook
+        R(0, 0, w, h, "plum", .35); R(4, 4, 23, 4, "star"); R(4, 10, 16, 4, "gold!"); R(4, 16, 10, 2, "pink!")
 
 
 # ================================================================ floors 5 and 6: four smaller rooms
@@ -735,13 +945,17 @@ def pool(c, f, day, flown):
     c.text(160, y + H - 14, msg, "cream", "c")
 
 
-def draw_well(c, f, day, data, flown):
+def draw_well(c, f, day, cfg, data, flown):
     FR[0] = f
     head(c, f, day)
-    locked(c, Y["floor1"], 152, "FLOOR 1")
+    for name, fn in (("auteur", auteur), ("daddy", daddy), ("genius", genius)):
+        p = cfg[name]
+        if p.get("reveal", True):
+            fn(c, f, day, p)
+        else:
+            nxt = {"auteur": 152, "genius": 122}[name]
+            locked(c, Y[name], nxt, {"auteur": "FLOOR 1", "genius": "FLOOR 4"}[name])
     merged(c, f, day)
-    daddy(c, f, day)
-    locked(c, Y["floor4"], 122, "FLOOR 4")
     tools1(c, f, day)
     tools2(c, f, day)
     doki(c, f, day)

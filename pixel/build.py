@@ -4,7 +4,7 @@
 # ///
 """Paint the profile and cut it into the tiles the README uses.
 
-    uv run pixel/build.py all     every tile (after changing the art)
+    uv run pixel/build.py all     every tile (after changing the art or data/profile.json)
     uv run pixel/build.py live    only what changes by itself: the lamp wall and the water
 
 Each tile is written twice, -day.svg and -night.svg, for GitHub's light and dark themes.
@@ -26,7 +26,6 @@ import world  # noqa: E402
 from engine import svg  # noqa: E402
 from well import Y  # noqa: E402
 
-USER = "luffyxak"
 FRAMES, FPS = 8, 4
 OUT = ROOT / "assets"
 
@@ -34,10 +33,10 @@ OUT = ROOT / "assets"
 TILES = {
     "sky": (0, 0, 320, 172),
     **{f"street-{n}": (i * 80, 172, 80, 44) for i, n in enumerate(("website", "linkedin", "call", "resume"))},
-    "floor-1": (0, Y["head"], 320, Y["merged"] - Y["head"]),
+    "auteur": (0, Y["head"], 320, Y["merged"] - Y["head"]),
     "merged-tox": (0, Y["merged"], 160, 94), "merged-black": (160, Y["merged"], 160, 94),
     "daddy-claude": (0, Y["daddy"], 320, 116),
-    "floor-4": (0, Y["floor4"], 320, 122),
+    "edit-genius": (0, Y["genius"], 320, 122),
     "freefall-rs": (0, Y["tools1"], 160, 96), "desklink": (160, Y["tools1"], 160, 96),
     "zix": (0, Y["tools2"], 160, 96), "anixation": (160, Y["tools2"], 160, 96),
     "dokidoki": (0, Y["doki"], 320, 76),
@@ -48,8 +47,8 @@ TILES = {
 }
 LIVE = ("lamps", "water")
 TITLES = {
-    "sky": "Akshay Menpara flies a kite from a rooftop in Ahmedabad", "floor-1": "Floor 1: locked",
-    "daddy-claude": "Floor 3: Daddy Claude", "floor-4": "Floor 4: locked", "lamps": "Floor 8: a lamp for each day of the last 12 weeks",
+    "sky": "Akshay Menpara flies a kite from a rooftop in Ahmedabad", "auteur": "Floor 1: Auteur",
+    "daddy-claude": "Floor 3: Daddy Claude", "edit-genius": "Floor 4: Edit Genius", "lamps": "Floor 8: a lamp for each day of the last 12 weeks",
     "shelf": "Floor 9: what I work with", "water": "The water at the bottom of the stepwell",
 }
 
@@ -78,12 +77,13 @@ def calendar(user, html=None):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "all"
+    cfg = json.loads((ROOT / "data/profile.json").read_text())
     flown = json.loads((ROOT / "data/kites.json").read_text())
-    data = calendar(USER, Path(sys.argv[2]).read_text() if len(sys.argv) > 2 else None)
+    data = calendar(cfg["user"], Path(sys.argv[2]).read_text() if len(sys.argv) > 2 else None)
     names = LIVE if mode == "live" else TILES
     OUT.mkdir(exist_ok=True)
     for theme in ("day", "night"):
-        frames = [world.paint(f, theme, data, flown) for f in range(FRAMES)]
+        frames = [world.paint(f, theme, cfg, data, flown) for f in range(FRAMES)]
         for name in names:
             x, y, w, h = TILES[name]
             cut = [f[y: y + h, x: x + w].copy() for f in frames]

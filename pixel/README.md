@@ -11,7 +11,7 @@ One painting, 320 pixels wide, drawn in Python with numpy and cut into the tiles
 | `build.py` | Cuts the tiles. `uv run pixel/build.py all` rebuilds everything. |
 | `kite.py` | Hangs the kites that visitors fly |
 
-**Opening a locked floor.** Paint its room in `well.py`, call it from `draw_well` in place of `locked`, then link the tile and update its alt text in the main README.
+**Opening a private floor.** In `data/profile.json`, put the repo address in `url` and the label turns into a button. Set `reveal` to `false` and the floor becomes a locked door with no details. Then link the tile, and update its alt text, in the main README.
 
 **Taking a kite down.** Delete its line in `data/kites.json` and push.
 

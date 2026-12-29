@@ -13,7 +13,7 @@ I build AI agents, developer tools and small, fast systems, contribute to open s
 
 ### Research
 
-- **[One function against every tuning](https://akshaymenpara.in/research/heavy-ball)**: a preprint that gives one explicit function on which every fixed setting of the heavy-ball method is slow, with the main results checked in Lean 4. [DOI 10.5281/zenodo.25758441](https://doi.org/10.5281/zenodo.25758441), [source and proofs](https://github.com/luffyxak/Uncharted-Research). It is not peer reviewed, and no specialist has confirmed that it is new. AI did much of the work under my direction, and the paper says so.
+- **[One function against every tuning](https://akshaymenpara.in/research/heavy-ball)**: a preprint that gives one explicit function on which every fixed setting of the heavy-ball method is slow, with the main results checked in Lean 4. [DOI 10.5281/zenodo.25758441](https://doi.org/10.5281/zenodo.25758441), [source and proofs](https://github.com/luffyxak/Uncharted-Research). AI Assist work under my direction, and the paper says so.
 
 ### Projects
 

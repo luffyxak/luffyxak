@@ -398,9 +398,9 @@ def draw_top(c, f, day, n=8):
             c.mask(row, x, y, col)
         top = m & ~np.vstack([np.zeros((1, m.shape[1]), bool), m[:-1]])
         c.mask(top, x, y, "star")
-    c.text(14, 5, "GTM engineer in Ahmedabad. Open to remote roles.", "cream")
-    c.text(14, 85, "I build AI agents, video tools", "skytext")
-    c.text(14, 95, "and outbound engines.", "skytext")
+    c.text(14, 5, "AI agents and developer tools. Ahmedabad, India.", "cream")
+    c.text(14, 85, "I build agents, creative software", "skytext")
+    c.text(14, 95, "and small, fast systems.", "skytext")
     return c
 
 

@@ -339,7 +339,7 @@ def auteur(c, f, day, p):
     title(c, x + 7, y + 27, "AUTEUR", 12, 16, 3, 3)
     yy = para(c, x + 7, y + 50, 92, "A video editor that runs in the terminal. Tell Claude what you want and it cuts, grades and captions.")
     n = chip(c, x + 7, y + 114, "Rust")
-    chip(c, n, y + 114, "102 tools")
+    chip(c, n, y + 114, "104 tools")
     status(c, x + 7, y + 128, p, f)
 
 
@@ -538,7 +538,7 @@ def genius(c, f, day, p):
     plate(c, x, y + 20, 136, 96)
     title(c, x + 7, y + 27, "EDIT GENIUS", 8, 11, 2, 2)
     para(c, x + 7, y + 44, 124, "My Claude Code plugin that edits video. Hand it footage or a topic and it plans, cuts, animates and adds sound.")
-    a = chip(c, x + 7, y + 87, "11 styles")
+    a = chip(c, x + 7, y + 87, "12 styles")
     chip(c, a, y + 87, "9 skills")
     status(c, x + 7, y + 101, p, f)
 
